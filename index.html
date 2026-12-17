@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMASH LAB badminton gear</title>
+<meta name="claude:search" content="A landing page for SMASH LAB, a fictional badminton gear shop made for a class project. Visitors watch a pixel-art rally, browse 12 real products with stat bars, copy a discount code and leave their details for racket advice. Retro arcade poster look: cream paper, black ink, brick red and pixel lettering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F1E9D8,#17150F);--ink:light-dark(#1C1A17,#F1E9D8);--card:light-dark(#FBF6EA,#221F18);--brick:light-dark(#C23B22,#E2553A);--muted:light-dark(#5B544A,#B9AF9E);--soft:light-dark(#E2D6BF,#2E2A21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:115%;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.5vw,48px)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding-block:72px}
+.lead{font-size:18px;max-width:36em;margin-top:14px}
+.note{font-size:13px;color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px/1 Archivo,sans-serif;text-decoration:none;box-shadow:4px 4px 0 var(--brick);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--brick)}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font:700 26px/1 'Pixelify Sans',monospace;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{width:21px;height:24px}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600}
+nav a:hover{color:var(--brick)}
+header .btn{min-height:44px;padding:0 16px}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;padding-block:56px 64px}
+.hero h1{font-size:clamp(46px,6.6vw,80px)}
+.acts{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}
+.frame{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--brick);background:#1C1A17}
+canvas{display:block;image-rendering:pixelated}
+#scene{width:100%;height:auto}
+
+.perks{border-block:3px solid var(--ink);background:var(--card)}
+.perks .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.perks div{padding:22px 20px}
+.perks div+div{border-left:3px solid var(--ink)}
+.perks b{display:block;font:800 19px/1.25 Archivo,sans-serif;font-stretch:112%;margin-bottom:4px}
+.perks span{color:var(--muted);font-size:15px}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border:3px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:24px}
+.card{border:3px solid var(--ink);background:var(--card);display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;padding-bottom:18px;align-content:start}
+.card>:not(.art){margin-inline:18px}
+.art{border-bottom:3px solid var(--ink);aspect-ratio:1;overflow:hidden;background:#fff;padding:8px;margin-bottom:6px}
+.art img{display:block;width:100%;height:100%;object-fit:contain}
+.card h3{font-size:24px}
+.kind{color:var(--muted);font-size:14px}
+.stats{display:grid;gap:5px;font-size:14px;align-content:start}
+.stat{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center}
+.bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.bar i{height:11px;background:var(--soft)}
+.bar i.on{background:var(--brick)}
+.buy{display:grid;gap:12px;align-self:end;padding-top:6px}
+.price{font:800 22px/1 Archivo,sans-serif;font-stretch:112%}
+.buy button{min-height:46px;width:100%;border:3px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.buy button:hover{background:var(--ink);color:var(--bg)}
+
+.cta-bar{display:none}
+
+.offer{background:var(--brick);color:#FFF6E8;border-block:3px solid #1C1A17}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.code{display:flex;margin-top:26px;border:3px dashed #FFF6E8;max-width:400px}
+.code b{flex:1;font:700 30px/1 'Pixelify Sans',monospace;padding:12px 16px;letter-spacing:2px}
+.code button{background:#1C1A17;color:#FFF6E8;border:0;padding:0 20px;min-height:52px;font:600 15px Archivo,sans-serif;cursor:pointer}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.clock div{background:#1C1A17;color:#FFF6E8;text-align:center;padding:16px 4px 12px}
+.clock b{display:block;font:700 clamp(36px,5vw,56px)/1 'Pixelify Sans',monospace}
+.clock span{font-size:14px;color:#D9CDB6}
+.ends{margin-bottom:12px;font-weight:600}
+
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.quote{border:3px solid var(--ink);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:16px;font-size:17px}
+.quote span{color:var(--muted);font-size:14px;margin-top:auto}
+
+.faq{max-width:820px;margin-top:24px;border-top:3px solid var(--ink)}
+details{border-bottom:3px solid var(--ink)}
+summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:700 26px/1 Archivo,sans-serif;color:var(--brick)}
+details[open] summary::after{content:'\2212'}
+details p{padding-bottom:20px;max-width:62ch;color:var(--muted)}
+
+.advice{background:var(--card);border-top:3px solid var(--ink)}
+.advice .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:56px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Archivo,sans-serif;min-height:48px;padding:10px 12px;border:3px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:100px;resize:vertical}
+.req{color:var(--brick)}
+form .btn{justify-content:center;font-size:17px}
+#sent{border:3px solid var(--ink);background:var(--bg);padding:16px;font-weight:600;box-shadow:4px 4px 0 var(--brick)}
+
+.site-foot{background:#1C1A17;color:#F1E9D8;padding-block:56px 28px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:32px}
+.site-foot h4{font:800 16px/1.2 Archivo,sans-serif;font-stretch:112%;margin:0 0 14px}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.site-foot p,.site-foot li{color:#CFC4AE;font-size:15px;overflow-wrap:anywhere}
+.site-foot p+p{margin-top:8px}
+.site-foot li b{display:block;color:#F1E9D8;font-weight:600;font-size:13px;margin-bottom:2px}
+.foot-brand .logo{font-size:26px;margin-bottom:14px}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;border-top:1px solid #3A352D;margin-top:44px;padding-top:20px;font-size:14px;color:#A89E8B}
+
+dialog{border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:0;width:min(520px,92vw);box-shadow:10px 10px 0 var(--brick)}
+dialog::backdrop{background:rgba(28,26,23,.6)}
+.dlg{padding:26px;display:grid;gap:16px}
+.dlg h3{font-size:30px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0}
+dt{color:var(--muted)}dd{margin:0;font-weight:600}
+.dlg .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+@media(max-width:900px){
+  .hero .wrap,.offer .wrap,.advice .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .perks .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .perks div:nth-child(3){border-left:0}
+  .perks div:nth-child(n+3){border-top:3px solid var(--ink)}
+  .quotes{grid-template-columns:minmax(0,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-brand{grid-column:1/-1}
+}
+@media(max-width:720px){
+  nav{display:none}header .btn{margin-left:auto}
+  .cta-bar{display:flex;justify-content:center;position:fixed;left:14px;right:14px;bottom:14px;z-index:6}
+  body{padding-bottom:84px}
+}
+@media(max-width:520px){
+  form{grid-template-columns:minmax(0,1fr)}
+  .perks .wrap{grid-template-columns:minmax(0,1fr)}
+  .perks div+div{border-left:0;border-top:3px solid var(--ink)}
+  section{padding-block:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="SMASH LAB home"><svg id="ico" viewBox="0 0 7 8" shape-rendering="crispEdges" aria-hidden="true"></svg>SMASH LAB</a>
+  <nav aria-label="Main"><a href="#gear">Gear</a><a href="#offer">Offer</a><a href="#faq">Questions</a></nav>
+  <a class="btn" href="#advice">Get advice</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <h1>Hit harder.<br>Move faster.</h1>
+    <p class="lead">Rackets, shoes, shuttles and accessories for every level, from your first rally to club tournaments. Every racket comes strung for free, at the tension you pick.</p>
+    <div class="acts">
+      <a class="btn" href="#gear">Shop the gear</a>
+      <a class="btn alt" href="#advice">Get racket advice</a>
+    </div>
+  </div>
+  <div class="frame"><canvas id="scene" width="192" height="108" role="img" aria-label="Pixel-art badminton rally: one player lifts the shuttle, the other jumps and smashes it down"></canvas></div>
+</div></section>
+
+<div class="perks"><div class="wrap">
+  <div><b>Free stringing</b><span>On every racket, at the tension you pick.</span></div>
+  <div><b>Matched to your game</b><span>We choose weight and balance from how you play.</span></div>
+  <div><b>7-day returns</b><span>If it doesn't feel right, bring it back.</span></div>
+  <div><b>2-hour delivery</b><span>Same day, anywhere in the city.</span></div>
+</div></div>
+
+<section id="gear"><div class="wrap">
+  <div class="head">
+    <div>
+      <h2>Gear for your next match</h2>
+      <p class="lead">Our racket ratings are out of 10. Open the specs to see weight, balance and string tension.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter gear">
+      <button aria-pressed="true" data-c="All">All</button>
+      <button aria-pressed="false" data-c="Rackets">Rackets</button>
+      <button aria-pressed="false" data-c="Shoes">Shoes</button>
+      <button aria-pressed="false" data-c="Shuttles">Shuttles</button>
+      <button aria-pressed="false" data-c="Accessories">Accessories</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="offer" id="offer"><div class="wrap">
+  <div>
+    <h2>15% off your first order</h2>
+    <p class="lead">Add the code to the notes when you send your details below. It works on everything, rackets included.</p>
+    <div class="code"><b id="code">SMASH15</b><button id="copy" type="button">Copy code</button></div>
+  </div>
+  <div>
+    <p class="ends">Offer ends 31 December</p>
+    <div class="clock" aria-live="off">
+      <div><b>00</b><span>days</span></div><div><b>00</b><span>hours</span></div><div><b>00</b><span>minutes</span></div><div><b>00</b><span>seconds</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <h2>What players tell us</h2>
+  <div class="quotes">
+    <div class="quote"><p>"I asked for a doubles racket that suits my drives. Two weeks in, my smashes finally land."</p><span>Minh Anh, club player</span></div>
+    <div class="quote"><p>"Ordered at lunch, played with it that evening. It came strung at 26 lbs, exactly what I asked for."</p><span>Quoc Huy, weekend player</span></div>
+    <div class="quote"><p>"My first racket. The Featherlite is light enough that my arm doesn't ache after an hour."</p><span>Thao Vy, beginner</span></div>
+  </div>
+  <p class="note" style="margin-top:14px">Sample reviews written for this class mock-up.</p>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <h2>Questions before you buy</h2>
+  <div class="faq">
+    <details open><summary>What's the difference between 3U, 4U and 5U?</summary><p>The U number is a weight class, and a higher number means a lighter racket. 3U is 85 to 89 g and suits strong attackers. 4U is 80 to 84 g and fits most players. 5U is 75 to 79 g and is easiest on a beginner's arm.</p></details>
+    <details><summary>How tight should my strings be?</summary><p>Beginners usually play best at 20 to 24 lbs, which gives a bigger sweet spot. Club players often go 24 to 27 lbs for more control. Tell us how you play and we'll suggest a number.</p></details>
+    <details><summary>Can I return something?</summary><p>Yes. Bring it back within 7 days with the tags on and we'll swap it or refund you. Strung rackets can be returned if the frame is unmarked.</p></details>
+    <details><summary>How fast is delivery?</summary><p>Orders placed before 7 pm arrive within 2 hours in the city. Everywhere else takes 2 to 4 days.</p></details>
+  </div>
+</div></section>
+
+<section class="advice" id="advice"><div class="wrap">
+  <div>
+    <h2>Get free racket advice</h2>
+    <p class="lead">Tell us a little about how you play. We'll call within 15 minutes with two or three rackets that suit you, and hold your 15% code.</p>
+  </div>
+  <form id="form" novalidate>
+    <label><span>Full name <b class="req" aria-hidden="true">*</b></span><input id="f-name" required autocomplete="name"></label>
+    <label><span>Phone number <b class="req" aria-hidden="true">*</b></span><input id="f-phone" type="tel" required autocomplete="tel" pattern="[0-9 +.\-]{9,15}"></label>
+    <label class="full"><span>Email <b class="req" aria-hidden="true">*</b></span><input id="f-email" type="email" required autocomplete="email"></label>
+    <label>Interested in<select id="f-interest"><option>Rackets</option><option>Shoes</option><option>Shuttles</option><option>Accessories</option><option>Not sure yet</option></select></label>
+    <label>Your level<select id="f-level"><option>Just starting</option><option>Play for fun</option><option>Club player</option><option>Competitive</option></select></label>
+    <label>Budget<select id="f-budget"><option>Under 1,000,000₫</option><option>1,000,000 to 2,000,000₫</option><option>Over 2,000,000₫</option></select></label>
+    <label>City<select id="f-city"><option>Hanoi</option><option>Ho Chi Minh City</option><option>Da Nang</option><option>Somewhere else</option></select></label>
+    <label class="full">Notes<textarea id="f-notes" placeholder="For example: I play doubles twice a week and my wrist gets tired."></textarea></label>
+    <p id="err" class="full req" role="alert" hidden></p>
+    <button class="btn full" type="submit">Send my details</button>
+    <p class="note full">Class demo: your details stay on this page and aren't sent anywhere.</p>
+    <p id="sent" class="full" role="status" hidden></p>
+  </form>
+</div></section>
+</main>
+
+<footer class="site-foot">
+<div class="wrap foot-grid">
+  <div class="foot-brand">
+    <span class="logo">SMASH LAB</span>
+    <p>Rackets, shoes, shuttles and accessories for every level, from your first rally to club tournaments. Every racket we sell is strung for free at the tension you choose.</p>
+    <p>Staff play at least three times a week, so ask us anything about weight, balance or string.</p>
+  </div>
+  <div><h4>Contact</h4><ul>
+    <li><b>Address</b>191 Chua Lang, Phuong Lang, Ha Noi</li>
+    <li><b>Hotline</b>0919 876 173</li>
+    <li><b>Email</b>smashlab296@gmail.com</li>
+    <li><b>Opening hours</b>Every day, 8 am to 9 pm</li></ul></div>
+  <div><h4>What we sell</h4><ul>
+    <li>Rackets from Yonex, Li-Ning and Victor</li>
+    <li>Shoes from Victor, Li-Ning and Taro</li>
+    <li>Feather and nylon shuttles</li>
+    <li>Grips, strings and bags</li></ul></div>
+  <div><h4>Services</h4><ul>
+    <li>Free stringing on every racket</li>
+    <li>Grip wrapping while you wait</li>
+    <li>7-day returns on unused gear</li>
+    <li>2-hour delivery in Ha Noi</li>
+    <li>Nationwide shipping in 2 to 4 days</li></ul></div>
+  <div><h4>Ways to pay</h4><ul>
+    <li>Cash on delivery</li><li>Bank transfer</li><li>MoMo</li><li>ZaloPay</li></ul></div>
+</div>
+<div class="wrap foot-bottom">
+  <span>© 2026 SMASH LAB. A fictional shop made for a class project.</span>
+</div>
+</footer>
+
+<div class="cta-bar" id="cta-bar" hidden><a class="btn" href="#advice">Get free racket advice</a></div>
+
+<dialog id="spec"><div class="dlg" id="spec-body"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INK='#1C1A17',PAPER='#FBF6EA',BRICK='#C23B22',COURT='#2F6B4A';
+
+// pixel helpers
+const dot=(g,x,y,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),1,1)};
+function map(g,rows,pal,ox=0,oy=0,flip=false){
+  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch])dot(g,ox+(flip?r.length-1-x:x),oy+y,pal[ch])}));
+}
+function racket(g,hx,hy,a,s,frame,grip,str,dir=1){
+  const dx=Math.cos(a)*dir,dy=Math.sin(a),gl=3*s,sl=5*s,rh=4.2*s,rw=3*s;
+  for(let i=0;i<=gl;i+=.5)dot(g,hx-dx*i,hy-dy*i,grip);
+  for(let i=0;i<=sl;i+=.5)dot(g,hx+dx*i,hy+dy*i,INK);
+  const cx=hx+dx*(sl+rh),cy=hy+dy*(sl+rh);
+  if(str)for(let u=-rh;u<=rh;u+=.5)for(let v=-rw;v<=rw;v+=.5)if((u/rh)**2+(v/rw)**2<.7){
+    const X=Math.round(cx+dx*u-dy*v),Y=Math.round(cy+dy*u+dx*v);if((X+Y)%2===0)dot(g,X,Y,str)}
+  for(let t=0;t<6.3;t+=.05)dot(g,cx+dx*rh*Math.cos(t)-dy*rw*Math.sin(t),cy+dy*rh*Math.cos(t)+dx*rw*Math.sin(t),frame);
+  return[cx,cy];
+}
+
+// logo shuttle
+const SH=["k.k.k.k",".kwkwk.",".kwwwk.","..kwk..","..kwk..","..krk..","..krk..","...k..."];
+$('#ico').innerHTML=SH.flatMap((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="1" height="1" fill="${c==='k'?'currentColor':c==='r'?'var(--brick)':'var(--bg)'}"/>`)).join('');
+
+// products
+const P=[
+  {n:'Yonex Astrox 99 Play',c:'Rackets',img:'astrox99play',d:'Head-heavy attack racket for steep, heavy smashes.',p:1654000,st:[9,6,6],sp:[['Weight','4U (80 to 84 g)'],['Grip size','G5'],['Shaft','Medium'],['String tension','20 to 28 lbs']]},
+  {n:'Li-Ning Halbertec 1000',c:'Rackets',img:'halbertec1000',d:'Slim 6.8 mm shaft that swings fast. A budget pick for your first season.',p:734000,st:[6,8,7],sp:[['Weight','4U (80 to 84 g)'],['Balance','298 mm'],['Shaft','Medium'],['Max tension','11.5 kg (about 25 lbs)']]},
+  {n:'Yonex Arcsaber 7 Play',c:'Rackets',img:'arcsaber7play',d:'Even balance and control for players who attack and defend.',p:1148000,st:[6,9,7],sp:[['Weight','4U (80 to 84 g)'],['Grip size','G5, G6'],['Shaft','Medium'],['String tension','19 to 27 lbs']]},
+  {n:'Victor Auraspeed 3200',c:'Rackets',img:'auraspeed3200',d:'Thin, fast frame for quick blocks and drives at the net.',p:1080000,st:[5,8,9],sp:[['Weight','3U or 4U'],['Balance','290 mm'],['Shaft','Slightly flexible'],['Max tension','26 lbs (4U), 27 lbs (3U)']]},
+  {n:'Victor P9200 NTD',c:'Shoes',img:'p9200',d:'Wide fit and a cushioned midsole for long club sessions.',p:1550000,sp:[['Sizes','36 to 45'],['Outsole','Rubber'],['Fit','U Shape 3.0, wide'],['Midsole','HYPEREVA, ENERGYMAX, TPU']]},
+  {n:'Taro TR024',c:'Shoes',img:'tr024',d:'Air-cushioned sole and a reinforced toe at a student price.',p:499000,sp:[['Sizes','36 to 45'],['Sole','Air cushion'],['Toe','Reinforced']]},
+  {n:'Li-Ning Blade 2 SE',c:'Shoes',img:'blade2se',d:'Clean, minimal shoe that stays stable from warm-up to match point.',p:1299000,sp:[['Upper','Fabric, synthetic leather, TPU'],['Fit','Unisex'],['Best for','Training and matches']]},
+  {n:'Lac Viet Red shuttles',c:'Shuttles',img:'lacviet',d:'Tube of 12 natural feather shuttles from a Vietnamese brand.',p:295000,sp:[['Feather','Natural'],['Speed','75, 76 or 77'],['In the tube','12 shuttles']]},
+  {n:'VS NL100 nylon shuttles',c:'Shuttles',img:'nl100',d:'Tough nylon shuttles with a wooden base, for indoor or outdoor play.',p:220000,sp:[['Skirt','Nylon'],['Base','Natural wood'],['In the tube','6 shuttles'],['Where','Indoor and outdoor']]},
+  {n:'Kumpoo K13 grip',c:'Accessories',img:'k13grip',d:'Pack of 3 grips that keep the racket steady in a sweaty hand.',p:70000,sp:[['Material','Polyurethane'],['Size','120 x 2.5 cm'],['In the pack','3 grips'],['Colours','Pink, white, purple, black, green, light blue']]},
+  {n:'Gosen Ryzonic Feel 66',c:'Accessories',img:'ryzonic66',d:'0.66 mm string with an LCP core. One set restrings one racket.',p:145000,sp:[['Gauge','0.66 mm'],['Length','10 m, one racket'],['Core','Nylon with LCP fibre'],['Colours','White, black, yellow, orange, red, green, light blue, pink, purple']]},
+  {n:'Taro Rio backpack',c:'Accessories',img:'riobag',d:'Firm backpack with a separate bottom pocket for your shoes.',p:680000,sp:[['Shoe pocket','Separate, at the bottom'],['Pockets','Several, for small gear'],['Shell','Holds its shape when full']]}
+];
+const vnd=n=>n.toLocaleString('en-US')+'₫';
+const bars=s=>`<div class="stats">${['Power','Control','Speed'].map((l,j)=>`<div class="stat"><span>${l}</span><div class="bar" role="img" aria-label="${l} ${s[j]} out of 10">${'<i class="on"></i>'.repeat(s[j])}${'<i></i>'.repeat(10-s[j])}</div></div>`).join('')}</div>`;
+$('#grid').innerHTML=P.map((q,i)=>`<article class="card" data-c="${q.c}">
+  <div class="art"><img src="img/${q.img}.jpg" alt="${q.n}" width="600" height="600" loading="lazy"></div>
+  <span class="kind">${q.c}</span><h3>${q.n}</h3><p>${q.d}</p>${q.st?bars(q.st):'<div class="stats"></div>'}
+  <div class="buy"><span class="price">${vnd(q.p)}</span><button type="button" data-i="${i}">View specs</button></div></article>`).join('');
+
+// filters
+$$('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('.card').forEach(k=>k.hidden=b.dataset.c!=='All'&&k.dataset.c!==b.dataset.c);
+}));
+
+// spec dialog
+const dlg=$('#spec');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;const q=P[b.dataset.i];
+  $('#spec-body').innerHTML=`<span class="kind">${q.c}</span><h3>${q.n}</h3><p>${q.d}</p>
+    <dl>${q.sp.map(([a,v])=>`<dt>${a}</dt><dd>${v}</dd>`).join('')}</dl>
+    <div class="row"><span class="price">${vnd(q.p)}</span><span style="display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn alt" type="button" id="close">Close</button><a class="btn" href="#advice" id="ask">Ask about this</a></span></div>`;
+  dlg.showModal();
+  $('#close').onclick=()=>dlg.close();
+  $('#ask').onclick=()=>{$('#f-interest').value=q.c;dlg.close()};
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// mobile call-to-action bar
+const bar=$('#cta-bar'),seen=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));bar.hidden=seen.size>0},{threshold:.05});
+io.observe($('.hero'));io.observe($('#advice'));io.observe($('.site-foot'));
+
+// countdown
+const end=new Date(2026,11,31,23,59,59),cells=$$('.clock b');
+function tick(){const s=Math.max(0,Math.floor((end-Date.now())/1000));
+  [s/86400|0,(s%86400)/3600|0,(s%3600)/60|0,s%60].forEach((v,i)=>cells[i].textContent=String(v).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+
+// copy code
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('SMASH15');b.textContent='Copied'}
+  catch{getSelection().selectAllChildren($('#code'));b.textContent='Press Ctrl+C'}
+  setTimeout(()=>b.textContent='Copy code',2000)});
+
+// form
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.currentTarget,err=$('#err'),bad=[...f.elements].find(x=>x.willValidate&&!x.checkValidity());
+  if(bad){err.textContent=`Check ${bad.labels[0].firstElementChild.textContent.replace("*","").trim().toLowerCase()}: ${bad.id==='f-phone'?'use 9 to 15 digits.':bad.type==='email'&&bad.value?'that email address is missing an @ or a domain.':'this field is required.'}`;
+    err.hidden=false;bad.focus();return}
+  err.hidden=true;
+  const s=$('#sent');s.textContent=`Thanks, ${$('#f-name').value.trim()}. In the real shop a coach would call ${$('#f-phone').value.trim()} within 15 minutes.`;
+  s.hidden=false;f.reset();
+});
+
+// hero rally
+const cv=$('#scene'),g=cv.getContext('2d'),W=192;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const CROWD=['#3A332C','#4A4038','#5E4E40','#7A3A2C','#3C4A3E'];
+const crowd=[];for(let row=0;row<4;row++)for(let x=2+(row%2)*2;x<W;x+=4)if(rnd()>.2)crowd.push([x,30+row*7,CROWD[rnd()*5|0],rnd()*6.28]);
+const PERSON=["....kkkk....","...kkkkkk...","...kssssk...","...kssssk...","....ssss....",".....ss.....","...rrrrrr...","..rrrrrrrr..","..rrrrrrrr..",".srrrrrrrr..",".s.rrrrrr...",".s.rrrrrr...","...rrrrrr...","...wwwwww...","...wwwwww...","...ww..ww...","...ss..ss...","...ss..ss...","...ss..ss...","...ss..ss...","...ww..ww...","..kkk..kkk.."];
+const PA={k:INK,s:'#E2A878',r:BRICK,w:'#F6F1E4'},PB={k:INK,s:'#C98E5E',r:'#F2C230',w:INK};
+const L=230,P1=[146,70],P2=[44,58],P3=[150,91];
+const lerp=(a,b,u)=>a+(b-a)*Math.min(1,Math.max(0,u));
+function shuttle(t){
+  if(t<10)return P1;
+  if(t<84){const u=(t-10)/74;return[lerp(P1[0],P2[0],u),lerp(P1[1],P2[1],u)-200*u*(1-u)]}
+  if(t<96){const u=(t-84)/12;return[lerp(P2[0],P3[0],u),lerp(P2[1],P3[1],u)]}
+  return t<175?P3:null;
+}
+function frame(t){
+  g.fillStyle=INK;g.fillRect(0,0,W,108);
+  for(const x of[22,70,122,170]){g.fillStyle='rgba(255,233,168,.12)';g.fillRect(x-4,2,14,8);g.fillStyle='#FFE9A8';g.fillRect(x,4,6,3)}
+  for(const[x,y,c,ph]of crowd){const b=Math.sin(t/9+ph)>.85?1:0;g.fillStyle=c;g.fillRect(x,y-b,2,2);g.fillRect(x-1,y+2-b,4,3)}
+  g.fillStyle=BRICK;g.fillRect(0,56,W,9);
+  for(let x=6;x<W;x+=24){g.fillStyle='#F1E9D8';g.fillRect(x,59,12,3)}
+  g.fillStyle=COURT;g.fillRect(0,65,W,43);g.fillStyle='#24563B';g.fillRect(0,65,W,2);
+  g.fillStyle='#F6F1E4';g.fillRect(0,70,W,1);g.fillRect(0,104,W,1);
+  // jump for the smash
+  const jump=t>74&&t<98?Math.round(-6*Math.sin(Math.PI*(t-74)/24)):0;
+  g.fillStyle='#24563B';g.fillRect(31,92,10,2);g.fillRect(146,92,10,2);
+  // net
+  g.fillStyle=INK;g.fillRect(95,72,2,21);
+  for(let y=74;y<83;y++)for(let x=91;x<101;x++)if((x+y)%2===0)dot(g,x,y,'rgba(246,241,228,.7)');
+  g.fillStyle='#F6F1E4';g.fillRect(90,72,12,2);
+  // player A (left, smashes)
+  const aA=t<50?-.6:t<84?lerp(-.6,-2.4,(t-50)/34):t<90?lerp(-2.4,1,(t-84)/6):t<130?1:lerp(1,-.6,(t-130)/30);
+  map(g,PERSON,PA,30,70+jump);
+  const sA=[39,77+jump],hA=[sA[0]+Math.cos(aA)*5,sA[1]+Math.sin(aA)*5];
+  for(let i=0;i<=5;i+=.5)dot(g,sA[0]+Math.cos(aA)*i,sA[1]+Math.sin(aA)*i,PA.s);
+  racket(g,hA[0],hA[1],aA,.9,'#F6F1E4',INK,'rgba(246,241,228,.45)');
+  // player B (right, lifts)
+  const aB=t<12?lerp(1.2,-1.4,t/12):lerp(-1.4,-.6,(t-12)/30);
+  map(g,PERSON,PB,145,70,true);
+  const sB=[147,77],hB=[sB[0]-Math.cos(aB)*5,sB[1]+Math.sin(aB)*5];
+  for(let i=0;i<=5;i+=.5)dot(g,sB[0]-Math.cos(aB)*i,sB[1]+Math.sin(aB)*i,PB.s);
+  racket(g,hB[0],hB[1],aB,.9,'#F2C230',INK,'rgba(246,241,228,.45)',-1);
+  // shuttle with trail
+  const p=shuttle(t);if(!p)return;
+  const n=t>=84&&t<100?14:6;
+  for(let k=n;k>0;k--){const q=shuttle(t-k*(t>=84?.8:1.5));if(q&&(t-k)>=10){g.fillStyle=t>=84&&t<100?`rgba(226,85,58,${.9-k/n*.8})`:`rgba(246,241,228,${.5-k/n*.45})`;g.fillRect(Math.round(q[0]),Math.round(q[1]),1,1)}}
+  const q=shuttle(t-1)||p,vx=p[0]-q[0],vy=p[1]-q[1],m=Math.hypot(vx,vy)||1,ux=t>=96?1:vx/m,uy=t>=96?0:vy/m;
+  dot(g,p[0]-ux*2,p[1]-uy*2,'#B9AF9E');dot(g,p[0]-ux*3-uy,p[1]-uy*3+ux,'#F6F1E4');dot(g,p[0]-ux*3+uy,p[1]-uy*3-ux,'#F6F1E4');
+  g.fillStyle='#FFFFFF';g.fillRect(Math.round(p[0]),Math.round(p[1]),2,2);
+  if(t>=96&&t<112){const r=(t-96)*.7;for(let i=0;i<7;i++){const an=Math.PI+i*Math.PI/6;dot(g,P3[0]+1+Math.cos(an)*r*1.4,P3[1]+Math.sin(an)*r*.6,'#F6F1E4')}}
+}
+if(reduce)frame(86);
+else{let t=0,last=performance.now();
+  const loop=now=>{t=(t+Math.min(50,now-last)*.06)%L;last=now;frame(t);requestAnimationFrame(loop)};
+  requestAnimationFrame(loop)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

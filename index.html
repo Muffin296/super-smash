@@ -38,8 +38,10 @@ nav a{text-decoration:none;font-weight:600}
 nav a:hover{color:var(--brick)}
 header .btn{min-height:44px;padding:0 16px}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;padding-block:56px 64px}
-.hero h1{font-size:clamp(46px,6.6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 64px}
+.hero .wrap>div:first-child{container-type:inline-size}
+.hero h1{font-size:min(84px,14cqi)}
+.hero h1 span{display:block;white-space:nowrap}
 .acts{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}
 .frame{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--brick);background:#1C1A17}
 canvas{display:block;image-rendering:pixelated}
@@ -162,7 +164,7 @@ dt{color:var(--muted)}dd{margin:0;font-weight:600}
 <main id="top">
 <section class="hero" style="padding:0"><div class="wrap">
   <div>
-    <h1>Hit harder.<br>Move faster.</h1>
+    <h1><span>Hit harder.</span><span>Move faster.</span></h1>
     <p class="lead">Rackets, shoes, shuttles and accessories for every level, from your first rally to club tournaments. Every racket comes strung for free, at the tension you pick.</p>
     <div class="acts">
       <a class="btn" href="#gear">Shop the gear</a>
